@@ -18,13 +18,11 @@ export function useInterceptLinkClicks({
 }: {
   guardMapRef: MutableRefObject<Map<string, GuardDef>>;
 }) {
-  const isSetup = useRef(false);
   const needsInterceptor = useRef<boolean | null>(null);
   const appRouter = AppRouterContext ? useContext(AppRouterContext) : null;
 
   useIsomorphicLayoutEffect(() => {
-    if (typeof window === 'undefined' || isSetup.current) return;
-    isSetup.current = true;
+    if (typeof window === 'undefined') return;
     
     // If AppRouterContext doesn't exist (old Next.js), skip
     if (!AppRouterContext) {
